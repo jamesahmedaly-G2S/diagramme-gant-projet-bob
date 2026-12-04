@@ -187,13 +187,13 @@ const DATA = {
    "notes": ["Effectifs de l'entreprise", "CA de l'entreprise", "CCN de l'entreprise", "Secteur dans lequel évolue l'entreprise", "+ autres critères"]},
   {"id": "CAD-02", "title": "Formaliser la grille de critères (1h)", "epic": "Cadrer", "flux": "Tech + Commercial", "start": "2026-12-07", "end": "2026-12-07", "deps": ["CAD-01"]},
   // ── Construire
-  {"id": "BLD-01", "title": "Socle technique", "epic": "Construire", "flux": "Tech", "start": "2026-12-07", "end": "2026-12-07", "deps": ["CAD-01"],
+  {"id": "BLD-01", "title": "Socle technique", "epic": "Construire", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-08", "deps": ["CAD-01"],
    "notes": ["Installation du dépôt GitHub si besoin", "Création du README", "Construction du bot"]},
   {"id": "BLD-02", "title": "Réflexion sur l'algo de suivi de l'actualité — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-08", "deps": ["BLD-01"]},
   {"id": "BLD-03", "title": "Intégration de l'algo de suivi de l'actualité — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-09", "end": "2026-12-09", "deps": ["BLD-02"]},
-  {"id": "BLD-04", "title": "Récupérer les données Hunter via l'API Hunter — James", "epic": "Construire", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-08", "deps": ["CAD-02", "BLD-01"]},
-  {"id": "BLD-05", "title": "Algo de traitement + anticipation des emails pro — James", "epic": "Construire", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-15", "deps": ["BLD-04"],
-   "segments": [["2026-12-10","2026-12-11"],["2026-12-14","2026-12-15"]]},
+  {"id": "BLD-04", "title": "Récupérer les données Hunter via l'API Hunter — James", "epic": "Construire", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-10", "deps": ["CAD-02", "BLD-01"]},
+  {"id": "BLD-05", "title": "Algo de traitement + anticipation des emails pro — James", "epic": "Construire", "flux": "Tech", "start": "2026-12-11", "end": "2026-12-15", "deps": ["BLD-04"],
+   "segments": [["2026-12-11","2026-12-11"],["2026-12-14","2026-12-15"]]},
   {"id": "BLD-06", "title": "Construction de l'agent : prompt + stratégie de déploiement sur Claude — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-11", "deps": ["BLD-03"]},
   {"id": "BLD-07", "title": "Création des templates de mail — Pierre", "epic": "Construire", "flux": "Commercial", "start": "2026-12-10", "end": "2026-12-11", "deps": ["CAD-02"]},
   // ── Tester
