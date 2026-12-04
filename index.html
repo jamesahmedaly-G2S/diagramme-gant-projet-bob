@@ -132,6 +132,12 @@
   .tooltip .t-deps{ color:#1a7f37; }
   .tooltip .t-blocks{ color:#8250df; }
 
+  .day.off, .sw.off{ background: rgba(140,149,159,.18); }
+  .day.james-off, .sw.james-off{ background: repeating-linear-gradient(45deg, transparent 0 3px, rgba(207,34,46,.12) 3px 6px); }
+  .legend{ display:flex; align-items:center; gap:10px; font-size:11px; color: var(--text-muted); }
+  .legend .sw{ display:inline-block; width:12px; height:12px; border-radius:2px; border:1px solid var(--border); vertical-align:-2px; margin-right:4px; }
+  .tooltip .t-notes{ margin:3px 0 3px 16px; padding:0; color: var(--text-muted); }
+
   .footer{ padding: 8px 14px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted); }
 
   ::-webkit-scrollbar{ height:10px; width:10px; }
@@ -147,6 +153,10 @@
       <p class="sub" id="subtitle"></p>
     </div>
     <div class="spacer"></div>
+    <div class="legend">
+      <span><span class="sw off"></span>Équipe off</span>
+      <span><span class="sw james-off"></span>James absent</span>
+    </div>
     <div class="viewtoggle">
       <button class="ghbtn seg active" id="btn-view-detail">Détail</button>
       <button class="ghbtn seg" id="btn-view-macro">Macro</button>
@@ -166,7 +176,49 @@
 <div class="tooltip" id="tooltip"></div>
 
 <script>
-const DATA = {"tasks": [{"id": "CAD-01", "title": "Réunion critères 1h (effectif, CA, CCN, secteur…) — James, Nicolas, Pierre", "epic": "Cadrer", "priority": "P0", "flux": "Tech + Commercial", "start": "2026-12-07", "end": "2026-12-07", "deps": [], "blocks": ["CAD-02", "BLD-01", "BLD-04"]}, {"id": "CAD-02", "title": "Formaliser la grille de critères de ciblage DRH / DAF / DG — Pierre", "epic": "Cadrer", "priority": "P0", "flux": "Commercial", "start": "2026-12-07", "end": "2026-12-08", "deps": ["CAD-01"], "blocks": ["BLD-03", "BLD-07"]}, {"id": "BLD-01", "title": "Construction du bot : socle technique — James", "epic": "Construire", "priority": "P0", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-09", "deps": ["CAD-01"], "blocks": ["BLD-02"]}, {"id": "BLD-02", "title": "Bot : suivre l'actualité (veille) — James", "epic": "Construire", "priority": "P1", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-11", "deps": ["BLD-01"], "blocks": ["BLD-03"]}, {"id": "BLD-03", "title": "Bot : récupérer les prospects liés à l'actualité — James", "epic": "Construire", "priority": "P0", "flux": "Tech", "start": "2026-12-14", "end": "2026-12-16", "deps": ["BLD-02", "CAD-02"], "blocks": ["TST-01"]}, {"id": "BLD-04", "title": "Récupérer les données Hunter (intégration API) — Nicolas", "epic": "Construire", "priority": "P0", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-10", "deps": ["CAD-01"], "blocks": ["BLD-05"]}, {"id": "BLD-05", "title": "Algo de traitement + anticipation des emails pro — Nicolas", "epic": "Construire", "priority": "P0", "flux": "Tech", "start": "2026-12-11", "end": "2026-12-15", "deps": ["BLD-04"], "blocks": ["BLD-06", "TST-01"]}, {"id": "BLD-06", "title": "Construction de l'agent — Nicolas", "epic": "Construire", "priority": "P0", "flux": "Tech", "start": "2026-12-16", "end": "2026-12-18", "deps": ["BLD-05"], "blocks": ["PIL-01"]}, {"id": "BLD-07", "title": "Création des templates de mail — Pierre", "epic": "Construire", "priority": "P1", "flux": "Commercial", "start": "2026-12-09", "end": "2026-12-11", "deps": ["CAD-02"], "blocks": ["PIL-04"]}, {"id": "TST-01", "title": "Test coût réel / prospect + part d'entreprises écartées par Hunter — James + Pierre", "epic": "Tester", "priority": "P0", "flux": "Tech + Commercial", "start": "2026-12-17", "end": "2026-12-18", "deps": ["BLD-03", "BLD-05"], "blocks": ["PIL-02"]}, {"id": "PIL-01", "title": "Connexion de l'agent IA avec Claude (planification) — Nicolas", "epic": "Lancer (pilote)", "priority": "P0", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-22", "deps": ["BLD-06"], "blocks": ["PIL-03"]}, {"id": "PIL-02", "title": "Test du bot — James", "epic": "Lancer (pilote)", "priority": "P0", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-22", "deps": ["TST-01"], "blocks": ["PIL-04"]}, {"id": "PIL-03", "title": "Test de l'agent — Nicolas", "epic": "Lancer (pilote)", "priority": "P0", "flux": "Tech", "start": "2026-12-23", "end": "2026-12-24", "deps": ["PIL-01"], "blocks": ["PIL-05"]}, {"id": "PIL-04", "title": "Test des mails — James", "epic": "Lancer (pilote)", "priority": "P1", "flux": "Tech", "start": "2026-12-23", "end": "2026-12-24", "deps": ["BLD-07", "PIL-02"], "blocks": ["PIL-05"]}, {"id": "PIL-05", "title": "Mesure du taux d'erreur (< 10 %) sur échantillon + corrections — James, Nicolas, Pierre", "epic": "Lancer (pilote)", "priority": "P0", "flux": "Tech + Commercial", "start": "2026-12-28", "end": "2026-12-29", "deps": ["PIL-03", "PIL-04"], "blocks": ["PIL-06"]}, {"id": "PIL-06", "title": "Lancement : première planification Claude en production", "epic": "Lancer (pilote)", "priority": "P0", "flux": "Tech", "start": "2026-12-30", "end": "2026-12-30", "deps": ["PIL-05"], "blocks": ["MRG-01"]}, {"id": "MRG-01", "title": "Marge de sécurité 5 % (1 jour ouvré)", "epic": "Marge 5 %", "priority": "—", "flux": "Tous", "start": "2026-12-31", "end": "2026-12-31", "deps": ["PIL-06"], "blocks": []}]};
+const DATA = {
+  // Jours où toute l'équipe est off (week-ends, Noël, 1er janvier)
+  offDays: ["2026-12-05","2026-12-06","2026-12-12","2026-12-13","2026-12-19","2026-12-20","2026-12-25","2026-12-26","2026-12-27","2027-01-01"],
+  // Jours où James ne travaille pas
+  jamesOffDays: ["2026-12-09","2026-12-16","2026-12-23","2026-12-30"],
+  tasks: [
+  // ── Cadrer
+  {"id": "CAD-01", "title": "Réunion critères 1h (tech + marketing)", "epic": "Cadrer", "flux": "Tech + Commercial", "start": "2026-12-07", "end": "2026-12-07", "deps": [],
+   "notes": ["Effectifs de l'entreprise", "CA de l'entreprise", "CCN de l'entreprise", "Secteur dans lequel évolue l'entreprise", "+ autres critères"]},
+  {"id": "CAD-02", "title": "Formaliser la grille de critères (1h)", "epic": "Cadrer", "flux": "Tech + Commercial", "start": "2026-12-07", "end": "2026-12-07", "deps": ["CAD-01"]},
+  // ── Construire
+  {"id": "BLD-01", "title": "Socle technique", "epic": "Construire", "flux": "Tech", "start": "2026-12-07", "end": "2026-12-07", "deps": ["CAD-01"],
+   "notes": ["Installation du dépôt GitHub si besoin", "Création du README", "Construction du bot"]},
+  {"id": "BLD-02", "title": "Réflexion sur l'algo de suivi de l'actualité — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-08", "deps": ["BLD-01"]},
+  {"id": "BLD-03", "title": "Intégration de l'algo de suivi de l'actualité — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-09", "end": "2026-12-09", "deps": ["BLD-02"]},
+  {"id": "BLD-04", "title": "Récupérer les données Hunter via l'API Hunter — James", "epic": "Construire", "flux": "Tech", "start": "2026-12-08", "end": "2026-12-08", "deps": ["CAD-02", "BLD-01"]},
+  {"id": "BLD-05", "title": "Algo de traitement + anticipation des emails pro — James", "epic": "Construire", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-15", "deps": ["BLD-04"],
+   "segments": [["2026-12-10","2026-12-11"],["2026-12-14","2026-12-15"]]},
+  {"id": "BLD-06", "title": "Construction de l'agent : prompt + stratégie de déploiement sur Claude — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-11", "deps": ["BLD-03"]},
+  {"id": "BLD-07", "title": "Création des templates de mail — Pierre", "epic": "Construire", "flux": "Commercial", "start": "2026-12-10", "end": "2026-12-11", "deps": ["CAD-02"]},
+  // ── Tester
+  {"id": "TST-01", "title": "Test coût réel par prospect + part d'entreprises écartées (recherche Hunter)", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-05"]},
+  {"id": "TST-02", "title": "Test de l'agent", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-06"]},
+  {"id": "TST-03", "title": "Test du bot", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-03"]},
+  {"id": "TST-04", "title": "Test des mails", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-07"]},
+  {"id": "TST-05", "title": "Tester le taux d'erreur", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["TST-01", "TST-02", "TST-03", "TST-04"]},
+  // ── Réitération
+  {"id": "ITR-01", "title": "Fix bugs", "epic": "Réitération", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-24", "deps": ["TST-05"]},
+  {"id": "ITR-02", "title": "Répartition des tâches relatives aux bugs", "epic": "Réitération", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-24", "deps": ["TST-05"]},
+  {"id": "ITR-03", "title": "Réitération potentielle post-test", "epic": "Réitération", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-24", "deps": ["TST-05"]},
+  // ── Lancer
+  {"id": "LCH-01", "title": "Livrable de la doc technique (PDF)", "epic": "Lancer", "flux": "Tech", "start": "2026-12-28", "end": "2026-12-28", "deps": ["ITR-01", "ITR-03", "DLC-02"]},
+  {"id": "LCH-02", "title": "Restitution pilote pour validation (PDF)", "epic": "Lancer", "flux": "Tech + Commercial", "start": "2026-12-29", "end": "2026-12-29", "deps": ["LCH-01"]},
+  // ── Documentation
+  {"id": "DLC-01", "title": "Rédaction de la doc technique", "epic": "Documentation", "flux": "Tech + Commercial", "start": "2026-12-07", "end": "2026-12-24", "deps": []},
+  {"id": "DLC-02", "title": "Relecture de la documentation technique", "epic": "Documentation", "flux": "Tech + Commercial", "start": "2026-12-24", "end": "2026-12-28", "deps": ["DLC-01"],
+   "segments": [["2026-12-24","2026-12-24"],["2026-12-28","2026-12-28"]]}
+]};
+// "Bloque" calculé automatiquement à partir des dépendances
+DATA.tasks.forEach(t => { t.blocks = DATA.tasks.filter(o => (o.deps || []).includes(t.id)).map(o => o.id); });
+const OFF_DAYS = new Set(DATA.offDays);
+const JAMES_OFF_DAYS = new Set(DATA.jamesOffDays);
+function isoDate(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 
 const MONTHS_FR = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 
@@ -176,14 +228,17 @@ function fmtShort(d){ return `${String(d.getDate()).padStart(2,'0')}/${String(d.
 function dayIndex(d, from){ return Math.round((d - from) / 86400000); }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-const tasks = DATA.tasks.map((t, i) => ({ ...t, row: i + 1, startD: parseDate(t.start), endD: parseDate(t.end), deps: t.deps || [], blocks: t.blocks || [] }));
+const tasks = DATA.tasks.map((t, i) => ({
+  ...t, row: i + 1, startD: parseDate(t.start), endD: parseDate(t.end), deps: t.deps || [], blocks: t.blocks || [],
+  segs: (t.segments || (t.start && t.end ? [[t.start, t.end]] : [])).map(([s, e]) => ({ s: parseDate(s), e: parseDate(e) })),
+}));
 const taskById = {};
 tasks.forEach(t => { taskById[t.id] = t; });
 
 let allStarts = [], allEnds = [];
 tasks.forEach(t => { if (t.startD) allStarts.push(t.startD); if (t.endD) allEnds.push(t.endD); });
 const globalStart = addDays(new Date(Math.min(...allStarts)), -2);
-const globalEnd = addDays(new Date(Math.max(...allEnds)), 2);
+const globalEnd = addDays(new Date(Math.max(...allEnds)), 3);
 const totalDays = dayIndex(globalEnd, globalStart) + 1;
 
 document.getElementById('subtitle').textContent = `${tasks.length} tickets · ${tasks.filter(x => x.status === 'done').length} fait(s) · ${fmtShort(new Date(Math.min(...allStarts)))} → ${fmtShort(new Date(Math.max(...allEnds)))}`;
@@ -240,8 +295,11 @@ function buildHeader(totalWidth, ti){
   for (let i = 0; i < totalDays; i++){
     const d = addDays(globalStart, i);
     const monthLabel = (i === 0 || d.getDate() === 1) ? `<span class="mo">${MONTHS_FR[d.getMonth()]}</span>` : '';
-    dayCells += `<div class="day${i === ti ? ' today-col' : ''}" style="width:${colWidth}px">${monthLabel}${colWidth >= 18 ? `<span class="dn">${d.getDate()}</span>` : ''}</div>`;
-    bgCells += `<div class="day" style="width:${colWidth}px"></div>`;
+    const iso = isoDate(d);
+    const offCls = OFF_DAYS.has(iso) ? ' off' : (JAMES_OFF_DAYS.has(iso) ? ' james-off' : '');
+    const offTitle = OFF_DAYS.has(iso) ? 'Équipe off' : (JAMES_OFF_DAYS.has(iso) ? 'James absent' : '');
+    dayCells += `<div class="day${offCls}${i === ti ? ' today-col' : ''}" style="width:${colWidth}px"${offTitle ? ` title="${fmtShort(d)} · ${offTitle}"` : ''}>${monthLabel}${colWidth >= 18 ? `<span class="dn">${d.getDate()}</span>` : ''}</div>`;
+    bgCells += `<div class="day${offCls}" style="width:${colWidth}px"></div>`;
   }
   return { dayCells, bgCells };
 }
@@ -353,11 +411,13 @@ function renderDetail(){
     const match = taskMatches(t);
     if (match) visible++;
     let barHtml = '';
-    if (t.startD && t.endD){
-      const s = dayIndex(t.startD, globalStart), en = dayIndex(t.endD, globalStart);
-      const left = s * colWidth, width = Math.max((en - s + 1) * colWidth - 4, 18);
+    if (t.segs.length){
       const label = t.special === 'doc' ? '📄' : (t.special === 'test' ? '🧪' : `[${t.id}] ${escapeHtml(t.title)}${t.issueNum ? ' #' + t.issueNum : ''}`);
-      barHtml = `<div class="pill" data-taskid="${t.id}" style="left:${left+2}px; width:${width}px;">${iconSvg(t)}<span class="ptxt">${label}</span></div>`;
+      barHtml = t.segs.map((seg, k) => {
+        const s = dayIndex(seg.s, globalStart), en = dayIndex(seg.e, globalStart);
+        const left = s * colWidth, width = Math.max((en - s + 1) * colWidth - 4, 18);
+        return `<div class="pill" data-taskid="${t.id}" style="left:${left+2}px; width:${width}px;">${iconSvg(t)}<span class="ptxt">${label}${t.segs.length > 1 ? ` (${k+1}/${t.segs.length})` : ''}</span></div>`;
+      }).join('');
     } else {
       barHtml = `<span class="unsched">non planifié</span>`;
     }
@@ -392,8 +452,10 @@ function attachHandlers(){
       const t = taskById[id];
       let html = `<div class="t-title">[${t.id}] ${escapeHtml(t.title)}${t.issueNum ? ' #' + t.issueNum : ''}</div>`;
       html += `<div class="t-row"><b>Statut :</b> ${STATUS_LABEL[t.status || 'todo']}</div>`;
-      html += t.startD ? `<div class="t-row">${fmtShort(t.startD)} → ${fmtShort(t.endD)}</div>` : `<div class="t-row">Non planifié</div>`;
+      html += t.segs.length ? t.segs.map(seg => `<div class="t-row">${fmtShort(seg.s)} → ${fmtShort(seg.e)}</div>`).join('') : `<div class="t-row">Non planifié</div>`;
+      if (t.notes && t.notes.length) html += `<ul class="t-notes">${t.notes.map(n => `<li>${escapeHtml(n)}</li>`).join('')}</ul>`;
       if (t.priority) html += `<div class="t-row"><b>Priorité :</b> ${t.priority}${t.phase ? ` · <b>Phase :</b> ${escapeHtml(t.phase)}` : ''}${t.flux && t.flux !== '—' ? ` · <b>${escapeHtml(t.flux)}</b>` : ''}</div>`;
+      else if (t.flux) html += `<div class="t-row"><b>Équipe :</b> ${escapeHtml(t.flux)}</div>`;
       if (t.epic) html += `<div class="t-row"><b>Chantier :</b> ${escapeHtml(t.epic)}</div>`;
       if (t.deps && t.deps.length) html += `<div class="t-row t-deps"><b>Dépend de :</b> ${t.deps.join(', ')}</div>`;
       if (t.blocks && t.blocks.length) html += `<div class="t-row t-blocks"><b>Bloque :</b> ${t.blocks.join(', ')}</div>`;
@@ -421,10 +483,10 @@ function selectTask(id){
 function applyHighlight(){
   table.querySelectorAll('.pill').forEach(b => b.classList.remove('highlight-self','highlight-dep','highlight-block'));
   if (!highlighted) return;
-  const selfBar = table.querySelector(`.pill[data-taskid="${highlighted.self}"]`);
-  if (selfBar) selfBar.classList.add('highlight-self');
-  highlighted.deps.forEach(id => { const b = table.querySelector(`.pill[data-taskid="${id}"]`); if (b) b.classList.add('highlight-dep'); });
-  highlighted.blocks.forEach(id => { const b = table.querySelector(`.pill[data-taskid="${id}"]`); if (b) b.classList.add('highlight-block'); });
+  const mark = (id, cls) => table.querySelectorAll(`.pill[data-taskid="${id}"]`).forEach(b => b.classList.add(cls));
+  mark(highlighted.self, 'highlight-self');
+  highlighted.deps.forEach(id => mark(id, 'highlight-dep'));
+  highlighted.blocks.forEach(id => mark(id, 'highlight-block'));
 }
 
 document.getElementById('btn-zoom-in').addEventListener('click', () => { colWidth = Math.min(56, colWidth + 6); render(); });
