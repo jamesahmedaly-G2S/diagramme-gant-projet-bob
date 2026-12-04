@@ -197,11 +197,11 @@ const DATA = {
   {"id": "BLD-06", "title": "Construction de l'agent : prompt + stratégie de déploiement sur Claude — Nicolas", "epic": "Construire", "flux": "Tech", "start": "2026-12-10", "end": "2026-12-11", "deps": ["BLD-03"]},
   {"id": "BLD-07", "title": "Création des templates de mail — Pierre", "epic": "Construire", "flux": "Commercial", "start": "2026-12-10", "end": "2026-12-11", "deps": ["CAD-02"]},
   // ── Tester
-  {"id": "TST-01", "title": "Test coût réel par prospect + part d'entreprises écartées (recherche Hunter)", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-05"]},
-  {"id": "TST-02", "title": "Test de l'agent", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-06"]},
-  {"id": "TST-03", "title": "Test du bot", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-03"]},
-  {"id": "TST-04", "title": "Test des mails", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["BLD-07"]},
-  {"id": "TST-05", "title": "Tester le taux d'erreur", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-17", "deps": ["TST-01", "TST-02", "TST-03", "TST-04"]},
+  {"id": "TST-01", "title": "Test coût réel par prospect + part d'entreprises écartées (recherche Hunter)", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-18", "deps": ["BLD-05"]},
+  {"id": "TST-02", "title": "Test de l'agent", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-18", "deps": ["BLD-06"]},
+  {"id": "TST-03", "title": "Test du bot", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-18", "deps": ["BLD-03"]},
+  {"id": "TST-04", "title": "Test des mails", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-18", "deps": ["BLD-07"]},
+  {"id": "TST-05", "title": "Tester le taux d'erreur", "epic": "Tester", "flux": "Tech", "start": "2026-12-17", "end": "2026-12-18", "deps": ["TST-01", "TST-02", "TST-03", "TST-04"]},
   // ── Réitération
   {"id": "ITR-01", "title": "Fix bugs", "epic": "Réitération", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-24", "deps": ["TST-05"]},
   {"id": "ITR-02", "title": "Répartition des tâches relatives aux bugs", "epic": "Réitération", "flux": "Tech", "start": "2026-12-21", "end": "2026-12-24", "deps": ["TST-05"]},
